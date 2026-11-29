@@ -1,0 +1,191 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+/* animation */
+
+/* PREMIUM MOTION SYSTEM */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* HERO BACKGROUND */
+
+.hero-art-wrapper {
+  position: absolute;
+  inset: -2%;
+  z-index: -3;
+  overflow: hidden;
+}
+
+.hero-art-wrapper .hero-artwork {
+  width: 100%;
+  height: 100%;
+}
+
+/* PROJECT IMAGE ZOOM */
+
+.project-visual {
+  transition:
+    transform .7s cubic-bezier(.2,.8,.2,1),
+    filter .7s ease;
+}
+
+.project-card:hover .project-visual {
+  filter: saturate(1.12);
+}
+
+.project-card .mock-window,
+.project-card .mock-portfolio,
+.project-card .mock-recipe,
+.project-card .mock-furniture,
+.project-card .mock-kanvas {
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.project-card:hover .mock-window,
+.project-card:hover .mock-portfolio,
+.project-card:hover .mock-recipe,
+.project-card:hover .mock-furniture,
+.project-card:hover .mock-kanvas {
+  transform: scale(1.045);
+}
+
+/* SKILLS INTERACTION */
+
+.skill-item {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background .4s ease,
+    color .4s ease,
+    transform .4s ease;
+}
+
+.skill-item:hover {
+  transform: translateY(-3px);
+}
+
+/* TIMELINE MARKERS */
+
+.timeline-marker span {
+  transition:
+    transform .5s ease,
+    box-shadow .5s ease;
+}
+
+.timeline-item:hover .timeline-marker span {
+  transform: scale(1.5);
+  box-shadow: 0 0 0 6px rgba(131,179,165,.16);
+}
+
+/* NAVIGATION */
+
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: white;
+  transition: width .3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* BUTTON INTERACTIONS */
+
+.hero-button,
+.contact-button,
+.nav-cta {
+  transition: all .35s cubic-bezier(.2,.8,.2,1);
+}
+
+/* CONTACT */
+
+.contact-button:hover {
+  box-shadow: 0 12px 30px rgba(36,75,67,.18);
+}
+
+/* PHILOSOPHY ORBITS */
+
+.orbit-one {
+  animation: orbitFloat 18s ease-in-out infinite alternate;
+}
+
+.orbit-two {
+  animation: orbitFloat 23s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes orbitFloat {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate(25px, -20px) rotate(12deg);
+  }
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edf2ef;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #789b8d;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #315c50;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
