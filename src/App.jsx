@@ -4,6 +4,14 @@ import React from "react";
 import "./App.css";
 import Arcade from "./components/Arcade";
 
+import furniture from "./assets/furniture.png";
+import hotel from "./assets/hotel.png";
+import invest from "./assets/invest.png";
+import mirror from "./assets/mirror.png";
+import perfume from "./assets/perfume.png";
+import recipes from "./assets/recipes.png";
+import rental from "./assets/rental.png";
+
 const skills = [
   "C",
   "C++",
@@ -24,57 +32,234 @@ const skills = [
   "DSA"
 ];
 
-const websites = [
+
+
+const skillGroups = [
   {
     number: "01",
-    name: "Rental Platform",
-    category: "WEB DEVELOPMENT",
-    description:
-      "A rental-focused digital experience designed to simplify property discovery and create a seamless browsing journey.",
-    stack: ["React", "Tailwind CSS"],
-    type: "rental",
-    year: "2024"
+    title: "Full-Stack Development",
+    label: "APPLICATION ENGINEERING",
+    description: "From frontend interfaces to backend architecture and APIs.",
+    skills: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "Tailwind CSS",
+      "REST APIs"
+    ],
+    theme: "development",
+    size: "large"
   },
   {
     number: "02",
-    name: "Personal Portfolio",
-    category: "PERSONAL BRANDING",
-    description:
-      "A modern portfolio experience built to communicate technical ability, design thinking and creative direction.",
-    stack: ["React", "CSS"],
-    type: "portfolio",
-    year: "2024"
+    title: "AI & Automation",
+    label: "INTELLIGENT SYSTEMS",
+    description: "Connecting AI models, tools and automated workflows.",
+    skills: [
+      "Make AI",
+      "n8n",
+      "GitHub Copilot",
+      "Claude",
+      "Codex",
+      "ChatGPT",
+      "Prompt Engineering",
+      "LLMs",
+      "GitHub Actions"
+    ],
+    theme: "automation",
+    size: "large"
   },
   {
     number: "03",
-    name: "Recipe Discovery",
-    category: "WEB APPLICATION",
-    description:
-      "An intuitive recipe browsing experience focused on content discovery and usability.",
-    stack: ["HTML", "CSS", "JavaScript"],
-    type: "recipe",
-    year: "2024"
+    title: "Databases & Backend",
+    label: "DATA ARCHITECTURE",
+    description: "Managing data, backend services and integrations.",
+    skills: [
+      "Microsoft SQL Server",
+      "MySQL",
+      "PostgreSQL",
+      "Supabase",
+      "Firebase",
+      "PHP"
+    ],
+    theme: "database",
+    size: "small"
   },
   {
     number: "04",
-    name: "Furniture Studio",
-    category: "E-COMMERCE",
-    description:
-      "A refined digital storefront concept presenting furniture through an organized visual interface.",
-    stack: ["React", "Tailwind CSS"],
-    type: "furniture",
-    year: "2025"
+    title: "DevOps & Infrastructure",
+    label: "SYSTEMS & DEPLOYMENT",
+    description: "Understanding deployment pipelines, servers and development environments.",
+    skills: [
+      "Git",
+      "GitHub",
+      "CI/CD",
+      "Server Configuration",
+      "Server Setup",
+      "Deployment",
+      "Environment Configuration",
+      "Code Quality",
+      "Security Analysis",
+      "SonarQube",
+      "CodeRabbit"
+    ],
+    theme: "infrastructure",
+    size: "large"
   },
   {
     number: "05",
-    name: "Kanvas",
-    category: "PRODUCTIVITY / SAAS",
-    description:
-      "A Kanban-style project management platform designed around agile workflows and team productivity.",
-    stack: ["React", "Tailwind CSS"],
-    type: "kanvas",
-    year: "2025"
+    title: "Data & Machine Learning",
+    label: "DATA INTELLIGENCE",
+    description: "Exploring datasets, developing features and extracting insights.",
+    skills: [
+      "Python",
+      "EDA",
+      "Data Analysis",
+      "Feature Engineering",
+      "ML Libraries",
+      "Data Processing",
+      "Tableau",
+      "Power BI",
+      "Excel"
+    ],
+    theme: "data",
+    size: "small"
+  },
+  {
+    number: "06",
+    title: "Mobile Development",
+    label: "MOBILE EXPERIENCES",
+    description: "Building native and cross-platform mobile applications.",
+    skills: [
+      "Kotlin",
+      "Java",
+      "React Native",
+      "Expo",
+      "Flutter",
+      "Android Studio"
+    ],
+    theme: "mobile",
+    size: "small"
+  },
+  {
+    number: "07",
+    title: "UI/UX & Creative Design",
+    label: "DESIGN & PROTOTYPING",
+    description: "Turning ideas into thoughtful interfaces and visual experiences.",
+    skills: [
+      "Figma",
+      "ShadCN UI",
+      "Stitch AI",
+      "Canva",
+      "Adobe Express"
+    ],
+    theme: "design",
+    size: "small"
+  },
+  {
+    number: "08",
+    title: "Game Development",
+    label: "INTERACTIVE EXPERIENCES",
+    description: "Exploring interactive environments, game mechanics and development concepts.",
+    skills: [
+      "Game Logic",
+      "Interactive Systems",
+      "Game Design",
+      "Programming Fundamentals"
+    ],
+    theme: "gaming",
+    size: "small"
   }
+];
+
+
+const websites = [
+  {
+    number: "01",
+    image: rental,
+    category: "WEB DEVELOPMENT",
+    year: "2024",
+    name: "ShuqStay",
+    description:
+      "A rental-focused digital experience designed to simplify property discovery and create a seamless browsing journey.",
+    stack: ["React", "Tailwind CSS", "Supabase"],
+    link: "https://musksoft.github.io/Shuqstay/",
+  },
+
+  {
+    number: "02",
+    image: recipes,
+    category: "WEB APPLICATION",
+    year: "2024",
+    name: "Kitchen Diaries",
+    description:
+      "An intuitive recipe browsing experience focused on content discovery and usability.",
+    stack: ["HTML", "CSS", "JavaScript", "PHP"],
+    link: "https://musksoft.github.io/Kitchen-diaries/",
+  },
+
+  {
+    number: "03",
+    image: furniture,
+    category: "E-COMMERCE",
+    year: "2025",
+    name: "SustainSpace",
+    description:
+      "A refined digital storefront concept presenting furniture through an organized visual interface.",
+    stack: ["React", "Tailwind CSS", "Supabase SaaS", "QR code"],
+    link: "https://musksoft.github.io/SustainSpace/",
+  },
+
+  {
+    number: "04",
+    image: invest,
+    category: "FINTECH / WEB DEVELOPMENT",
+    year: "2025",
+    name: "InvestIQ",
+    description:
+      "A digital investment experience designed around financial information, accessibility and intuitive navigation.",
+    stack: ["React", "Next.js"],
+    link: "https://musksoft.github.io/InvestIQ/",
+  },
+
+  {
+    number: "05",
+    image: mirror,
+    category: "WEB DEVELOPMENT",
+    year: "2025",
+    name: "Mirror",
+    description:
+      "A visually engaging digital experience with a focus on modern presentation and user interaction.",
+    stack: ["React", "CSS", "GSAP"],
+    link: "https://musksoft.github.io/mirror-travels/",
+  },
+
+  {
+    number: "06",
+    image: perfume,
+    category: "E-COMMERCE",
+    year: "2025",
+    name: "Amber & Musk",
+    description:
+      "An elegant product-focused storefront showcasing fragrance collections through a refined interface.",
+    stack: ["React", "Tailwind CSS", "Supabase", "Clerk Auth"],
+    link: "https://musksoft.github.io/Amber-Musk/",
+  },
+
+   {
+    number: "07",
+    image: hotel,
+    category: "HOTEL BOOKING MANAGEMENT",
+    year: "2026",
+    name: "BookMyHotel.com",
+    description:
+      "An elegant product-focused storefront showcasing fragrance collections through a refined interface.",
+    stack: ["React", "Tailwind CSS", "Supabase", "Clerk Auth"],
+    link: "https://musksoft.github.io/BookMyHotel/",
+  },
 ];
 
 const apps = [
@@ -323,31 +508,25 @@ function Navigation() {
   );
 }
 
+
 function Hero() {
   return (
     <section className="hero" id="home">
-<motion.div
-  className="hero-art-wrapper"
-  animate={{
-    scale: [1, 1.035, 1],
-    y: [0, -8, 0]
-  }}
-  transition={{
-    duration: 12,
-    repeat: Infinity,
-    ease: "easeInOut"
-  }}
->
-  <HeroArtwork />
-</motion.div>      <div className="hero-shade" />
+      <div className="hero-background">
+        <div className="hero-orb hero-orb-one" />
+        <div className="hero-orb hero-orb-two" />
+        <div className="hero-grid" />
+      </div>
+
       <Navigation />
 
-      <div className="hero-content">
-        <div className="hero-eyebrow">
-          <span className="status-dot" />
-          SOFTWARE DEVELOPER · CREATIVE PROBLEM SOLVER
-        </div>
-
+      <motion.div
+        className="hero-content"
+        initial={{ opacity: 0, y: 25 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+      >
+     
         <h1>
           Choose your
           <br />
@@ -371,7 +550,7 @@ function Hero() {
           <span className="index-line" />
           <span>INDEPENDENT THINKING. INTENTIONAL ENGINEERING.</span>
         </div>
-      </div>
+      </motion.div>
 
       <div className="hero-bottom-left">
         <span>BASED IN KUWAIT</span>
@@ -386,6 +565,47 @@ function Hero() {
   );
 }
 
+function AnimatedCounter({value, suffix = "", duration = 2}){
+  const ref = useRef(null);
+  const isInView = useInView(ref, {
+    once: true,
+    amount: 0.5
+  });
+
+  const [count, setCount] = React.useState(0);
+
+  React.useEffect(()=>{
+    if(!isInView) return;
+
+    let startTime = null;
+    let animationFrame;
+
+    const animate = (timestamp) =>{
+      if(!startTime) startTime = timestamp;
+
+      const progress = Math.min(
+        (timestamp - startTime) / (duration * 1000),
+        1
+      );
+
+      const easedProgress = 1 - Math.pow(1-progress, 4);
+
+      setCount(Math.floor(easedProgress * value));
+
+      if(progress<1){
+        animationFrame = requestAnimationFrame(animate);
+      }
+    };
+    animationFrame=requestAnimationFrame(animate);
+    return()=>cancelAnimationFrame(animationFrame);
+  }, [isInView, value, duration]);
+  return(
+    <strong ref={ref}>
+      {count}{suffix}
+    </strong>
+  )
+}
+
 function About() {
   return (
     <section className="about section" id="about">
@@ -394,9 +614,9 @@ function About() {
           <SectionLabel number="01">A LITTLE ABOUT ME</SectionLabel>
 
           <h2 className="section-heading">
-            Curiosity became
+            Hi! I am
             <br />
-            <span className="serif">my foundation.</span>
+            <span className="serif">Muskan Shaikh</span>
           </h2>
         </div>
 
@@ -406,7 +626,7 @@ function About() {
             begins with a willingness to explore, experiment
             and continuously improve.
           </p>
-
+{/* 
           <p>
             My journey has taken me through programming
             fundamentals, data-driven thinking, artificial
@@ -417,7 +637,7 @@ function About() {
             Today, I bring together technical curiosity and an
             appreciation for thoughtful design to create digital
             experiences that are both useful and engaging.
-          </p>
+          </p> */}
 
           <a href="#journey" className="text-link">
             DISCOVER MY JOURNEY <Arrow />
@@ -425,27 +645,29 @@ function About() {
         </div>
       </div>
 
-      <div className="about-stats">
-        <div className="stat">
-          <strong>05</strong>
-          <span>WEBSITES DEPLOYED</span>
-        </div>
+     
+<div className="about-stats">
+  <div className="stat">
+    <AnimatedCounter value={5} />
+    <span>WEBSITES DEPLOYED</span>
+  </div>
 
-        <div className="stat">
-          <strong>03</strong>
-          <span>APPLICATIONS BUILT</span>
-        </div>
+  <div className="stat">
+    <AnimatedCounter value={3} />
+    <span>APPLICATIONS BUILT</span>
+  </div>
 
-        <div className="stat">
-          <strong>17+</strong>
-          <span>TECHNOLOGIES EXPLORED</span>
-        </div>
+  <div className="stat">
+    <AnimatedCounter value={17} suffix="+" />
+    <span>TECHNOLOGIES EXPLORED</span>
+  </div>
 
-        <div className="stat">
-          <strong>03</strong>
-          <span>YEARS OF GROWTH</span>
-        </div>
-      </div>
+  <div className="stat">
+    <AnimatedCounter value={3} />
+    <span>YEARS OF GROWTH</span>
+  </div>
+</div>
+
     </section>
   );
 }
@@ -478,6 +700,9 @@ function TimelineItem({ year, title, children, tags, number }) {
   );
 }
 
+
+
+
 function Journey() {
   return (
     <section className="journey section" id="journey">
@@ -506,20 +731,18 @@ function Journey() {
           tags={["C", "C++", "Java", "DSA"]}
         >
           <p>
-            Every developer starts somewhere. Mine began with
-            learning how to think computationally and understand
-            the fundamentals behind software.
+            My journey began with learning computational thinking
+            and understanding the fundamentals of software development.
           </p>
 
           <p>
-            I started coding from scratch with C, C++ and Java,
-            strengthening my understanding of programming logic,
-            problem-solving and core data structures and algorithms.
+            I explored C, C++ and Java while strengthening my
+            programming logic, problem-solving and DSA skills.
           </p>
 
           <p>
-            This stage gave me the foundation to approach complex
-            problems with structure, patience and logical thinking.
+            This stage built the foundation for approaching
+            complex problems with structure and logical thinking.
           </p>
         </TimelineItem>
 
@@ -531,21 +754,17 @@ function Journey() {
         >
           <p>
             My curiosity expanded beyond traditional programming
-            when generative AI began gaining widespread attention.
-            It introduced an entirely new dimension to what
-            technology could accomplish.
+            as generative AI introduced new possibilities in technology.
           </p>
 
           <p>
-            I began exploring Python and its ecosystem, working
-            with data analysis, exploratory data analysis (EDA)
-            and feature engineering.
+            I explored Python, data analysis, exploratory data
+            analysis (EDA) and feature engineering.
           </p>
 
           <p>
-            This experience strengthened my understanding of
-            data preparation and the analytical foundations
-            behind artificial intelligence and machine learning.
+            This strengthened my understanding of data preparation
+            and the foundations of AI and machine learning.
           </p>
         </TimelineItem>
 
@@ -556,164 +775,203 @@ function Journey() {
           tags={["React", "Tailwind CSS", "Kotlin", "Firebase", "Appwrite"]}
         >
           <p>
-            The focus shifted from learning individual technologies
-            to combining them into complete digital experiences.
+            My focus shifted towards combining technologies
+            to build complete digital experiences.
           </p>
 
           <p>
             I built and deployed five websites and developed
             three applications across web and mobile platforms.
-            Each project presented a different challenge —
-            from interface design and application architecture
-            to backend integration.
           </p>
 
           <p>
-            This stage was about translating concepts into
-            usable products and developing a more complete
-            understanding of software development.
+            Each project strengthened my understanding of
+            interface design, application architecture and backend integration.
           </p>
         </TimelineItem>
+
+        <TimelineItem
+          number="04"
+          year="2025–26"
+          title="Professional experience. Engineering beyond projects."
+          tags={[
+            "Full-Stack Engineering",
+            "AI Automation",
+            "DevOps",
+            "Server Management",
+            "Professional Development"
+          ]}
+        >
+          <p>
+            Moving beyond personal projects into professional
+            software development and real-world engineering workflows.
+          </p>
+
+          <p>
+            Working with full-stack technologies, AI automation,
+            databases, deployment workflows and server configuration.
+          </p>
+
+          <p>
+            <strong>JUNIOR SOFTWARE ENGINEER · WAZIN INTERNATIONAL INVESTMENT COMPANY</strong>
+          </p>
+
+          <p>
+            Focused on building reliable solutions, improving
+            workflows and continuously growing as an engineer.
+          </p>
+        </TimelineItem>
+
       </div>
     </section>
   );
 }
+
+
+// function Skills() {
+//   return (
+//     <section className="skills-section section" id="skills">
+//       <div className="skills-heading">
+//         <div>
+//           <SectionLabel number="03">MY TOOLKIT</SectionLabel>
+
+//           <h2 className="section-heading">
+//             Tools I use.
+//             <br />
+//             <span className="serif">Ideas I build.</span>
+//           </h2>
+//         </div>
+
+//         <p>
+//           A growing technical toolkit shaped by hands-on
+//           experimentation, project development and continuous learning.
+//         </p>
+//       </div>
+
+      
+// <Stagger className="skills-grid">
+//   {skills.map((skill, index) => (
+//     <StaggerItem className="skill-item" key={skill}>
+//       <span className="skill-number">
+//         {String(index + 1).padStart(2, "0")}
+//       </span>
+
+//       <span>{skill}</span>
+
+//       <span className="skill-arrow">↗</span>
+//     </StaggerItem>
+//   ))}
+// </Stagger>
+
+//     </section>
+//   );
+// }
+
 
 function Skills() {
   return (
     <section className="skills-section section" id="skills">
+
       <div className="skills-heading">
         <div>
-          <SectionLabel number="03">MY TOOLKIT</SectionLabel>
+          <SectionLabel number="04">
+            THE TECHNICAL ECOSYSTEM
+          </SectionLabel>
 
           <h2 className="section-heading">
-            Tools I use.
+            More than
             <br />
-            <span className="serif">Ideas I build.</span>
+            <span className="serif">just writing code.</span>
           </h2>
         </div>
 
         <p>
-          A growing technical toolkit shaped by hands-on
-          experimentation, project development and continuous learning.
+          A multidisciplinary toolkit spanning software
+          engineering, intelligent automation, infrastructure,
+          data, interactive experiences and digital product design.
         </p>
       </div>
 
-      
-<Stagger className="skills-grid">
-  {skills.map((skill, index) => (
-    <StaggerItem className="skill-item" key={skill}>
-      <span className="skill-number">
-        {String(index + 1).padStart(2, "0")}
-      </span>
+  
+      <div className="skills-grid">
+        {skillGroups.map((group, index) => (
+          <Reveal
+            className={`skill-card skill-${group.theme} ${
+              group.size === "large" ? "skill-large" : ""
+            }`}
+            key={group.number}
+          >
+            <div className="skill-card-top">
+              <span className="skill-card-number">
+                {group.number}
+              </span>
 
-      <span>{skill}</span>
+              <span className="skill-card-label">
+                {group.label}
+              </span>
 
-      <span className="skill-arrow">↗</span>
-    </StaggerItem>
-  ))}
-</Stagger>
+              <span className="skill-card-arrow">
+                ↗
+              </span>
+            </div>
+
+            <div className="skill-card-main">
+              <h3>{group.title}</h3>
+              <p>{group.description}</p>
+            </div>
+
+            <div className="skill-card-tags">
+              {group.skills.map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
+            </div>
+
+            <div className="skill-card-bottom">
+              <span>TECHNICAL DOMAIN</span>
+              <span>{group.number} / 08</span>
+            </div>
+
+            <div className="skill-card-decoration" />
+          </Reveal>
+        ))}
+      </div>
+
+      <div className="skills-bottom-note">
+        <span>CONTINUOUSLY EXPANDING THE TOOLKIT</span>
+        <span>LEARN · BUILD · EXPERIMENT · REPEAT ↗</span>
+      </div>
 
     </section>
   );
 }
 
+
+
 function ProjectCard({ project }) {
   return (
-<motion.article
-  className="project-card"
-  initial={{ opacity: 0, y: 50 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true, amount: 0.15 }}
-  transition={{ duration: 0.7, ease: "easeOut" }}
-  whileHover={{ y: -8 }}
->      <div className={`project-visual visual-${project.type}`}>
-        <div className="visual-top">
-          <span>SELECTED WORK / {project.number}</span>
-          <span>↗</span>
-        </div>
-
-        {project.type === "rental" && (
-          <div className="mock-window">
-            <div className="mock-nav">
-              ESTATE<span>+</span>
-            </div>
-
-            <div className="mock-rental">
-              <span>FIND YOUR SPACE</span>
-              <strong>
-                Live somewhere
-                <br />
-                extraordinary.
-              </strong>
-              <div className="mock-pill">
-                EXPLORE PROPERTIES ↗
-              </div>
-            </div>
-          </div>
-        )}
-
-        {project.type === "portfolio" && (
-          <div className="mock-portfolio">
-            <span>CREATIVE / DEVELOPER</span>
-            <strong>
-              Less noise.
-              <br />
-              More meaning.
-            </strong>
-            <div>SELECTED PROJECTS — 2024</div>
-          </div>
-        )}
-
-        {project.type === "recipe" && (
-          <div className="mock-recipe">
-            <span>THE DAILY TABLE</span>
-            <strong>
-              Good food.
-              <br />
-              Better moments.
-            </strong>
-            <div>DISCOVER RECIPES →</div>
-          </div>
-        )}
-
-        {project.type === "furniture" && (
-          <div className="mock-furniture">
-            <span>FORM & FUNCTION</span>
-            <strong>
-              Spaces that
-              <br />
-              feel like home.
-            </strong>
-            <div>CURATED LIVING — 2025</div>
-          </div>
-        )}
-
-        {project.type === "kanvas" && (
-          <div className="mock-kanvas">
-            <div className="kanvas-title">kanvas.</div>
-
-            <div className="kanvas-columns">
-              <div>
-                <b>TO DO</b>
-                <i />
-                <i />
-              </div>
-
-              <div>
-                <b>IN PROGRESS</b>
-                <i />
-                <i />
-              </div>
-
-              <div>
-                <b>DONE</b>
-                <i />
-                <i />
-              </div>
-            </div>
-          </div>
-        )}
+    <motion.a
+      href={project.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="project-card"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
+      whileHover={{ y: -8 }}
+      style={{
+        display: "block",
+        textDecoration: "none",
+        color: "inherit",
+        cursor: "pointer"
+      }}
+    >
+      <div className="project-visual">
+        <img
+          src={project.image}
+          alt={project.name}
+          className="project-image"
+        />
       </div>
 
       <div className="project-details">
@@ -723,6 +981,7 @@ function ProjectCard({ project }) {
         </div>
 
         <h3>{project.name}</h3>
+
         <p>{project.description}</p>
 
         <div className="project-footer">
@@ -737,9 +996,10 @@ function ProjectCard({ project }) {
           </span>
         </div>
       </div>
-    </motion.article>
+    </motion.a>
   );
 }
+
 
 function MobileCard({ app }) {
   return (
@@ -785,10 +1045,10 @@ function MobileCard({ app }) {
     </article>
   );
 }
-
 function Work() {
   return (
     <section className="work section" id="work">
+
       <div className="work-header">
         <div>
           <SectionLabel number="04">
@@ -815,7 +1075,9 @@ function Work() {
           <h3>Websites & digital products</h3>
         </div>
 
-        <span className="work-count">05 PROJECTS</span>
+        <span className="work-count">
+          07 PROJECTS
+        </span>
       </div>
 
       <div className="projects-grid">
@@ -826,14 +1088,16 @@ function Work() {
           />
         ))}
       </div>
-
+{/* 
       <div className="work-subheading mobile-subheading">
         <div>
           <span>02 — MOBILE DEVELOPMENT</span>
           <h3>Applications</h3>
         </div>
 
-        <span className="work-count">03 PROJECTS</span>
+        <span className="work-count">
+          03 PROJECTS
+        </span>
       </div>
 
       <div className="mobile-projects">
@@ -843,7 +1107,8 @@ function Work() {
             key={app.number}
           />
         ))}
-      </div>
+      </div> */}
+
     </section>
   );
 }
@@ -874,6 +1139,142 @@ function Philosophy() {
       <div className="philosophy-orbit orbit-one" />
       <div className="philosophy-orbit orbit-two" />
       <div className="philosophy-glow" />
+    </section>
+  );
+}
+
+
+const achievements = [
+  {
+    number: "01",
+    year: "2026",
+    category: "ACADEMIC DISTINCTION",
+    title: "First Class Honours",
+    subtitle: "Bachelor's Degree in Software Engineering",
+    description:
+      "Graduated with First Class Honours in Software Engineering, recognising strong academic performance and achievement throughout the degree.",
+    trophy: "🏆",
+    theme: "gold"
+  },
+  {
+    number: "02",
+    year: "2025",
+    category: "ACADEMIC EXCELLENCE",
+    title: "Best Student Award",
+    subtitle: "NCC Education · Level 5 Diploma in Computing",
+    description:
+      "Awarded for achieving the highest overall academic performance in the Level 5 Diploma in Computing.",
+    trophy: "🏅",
+    theme: "silver"
+  },
+  {
+    number: "03",
+    year: "2020",
+    category: "NATIONAL RECOGNITION",
+    title: "All India Topper",
+    subtitle: "English Language · Board Examinations",
+    description:
+      "Achieved All India Topper distinction in English Language in Board Examinations with a perfect score of 100%, and secured 100/100 in Information Technology while ranking 3rd overall in the school. 	",
+    trophy: "🥇",
+    theme: "teal"
+  },
+  {
+    number: "04",
+    year: "2025",
+    category: "PROFESSIONAL SPECIALISATION",
+    title: "MLOps + DevOps Specialisation",
+    subtitle: "Duke University",
+    description:
+      "Completed a specialised learning pathway exploring machine learning operations and modern DevOps practices.",
+    trophy: "🎓",
+    theme: "teal"
+  }
+];
+
+
+
+function Achievements() {
+  return (
+    <section
+      className="achievements section"
+      id="achievements"
+    >
+      <div className="achievements-heading">
+        <div>
+          <SectionLabel number="03">
+            RECOGNITION & MILESTONES
+          </SectionLabel>
+
+          <h2 className="section-heading">
+            A little recognition.
+            <br />
+            <span className="serif">
+              A lot of dedication.
+            </span>
+          </h2>
+        </div>
+
+        <p>
+          Some milestones deserve to be remembered.
+          From academic excellence to specialised
+          learning, each represents a step forward.
+        </p>
+      </div>
+
+      <div className="achievement-list">
+        {achievements.map((item, index) => (
+          <Reveal
+            className={`achievement-row achievement-${item.theme}`}
+            key={item.number}
+          >
+            <div className="achievement-year">
+              <span>YEAR</span>
+              <strong>{item.year}</strong>
+            </div>
+
+            <div className="achievement-art">
+              <div className="trophy-decoration decoration-one" />
+              <div className="trophy-decoration decoration-two" />
+
+              <span className="trophy-number">
+                {item.number}
+              </span>
+
+              <div className="trophy-illustration">
+                {item.trophy}
+              </div>
+
+              <span className="trophy-caption">
+                {item.category}
+              </span>
+            </div>
+
+            <div className="achievement-info">
+              <span className="achievement-category">
+                {item.category}
+              </span>
+
+              <h3>{item.title}</h3>
+
+              <span className="achievement-subtitle">
+                {item.subtitle}
+              </span>
+
+              <p>{item.description}</p>
+
+              <div className="achievement-recognition">
+                <span>PERSONAL MILESTONE</span>
+                <span>✳</span>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+
+      <div className="achievement-footer">
+        <span>EVERY MILESTONE TELLS A STORY.</span>
+        <span>THE JOURNEY CONTINUES ↗</span>
+      </div>
     </section>
   );
 }
@@ -932,6 +1333,8 @@ export default function App() {
       <main>
         <About />
         <Journey />
+                <Achievements />
+
         <Skills />
         <Work />
         <Arcade/>
